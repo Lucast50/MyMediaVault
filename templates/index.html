@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Inicio - MyMediaVault</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">MyMediaVault</a>
+            <div class="search-bar">
+                <form action="search-results.html" method="get">
+                    <input type="text" name="q" placeholder="Buscar Libros, Películas y Videojuegos">
+                    <button type="submit">Buscar</button>
+                </form>
+            </div>
+            <div class="nav-links">
+                <a href="login.html" >Login</a>
+                <a href="register.html" >Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>MyMediaVault</h1>
+            <p>Guarda, califica y descubre libros, películas y videojuegos.</p>
+            <a href="catalogo.html" class="btn">Explora nuestro catalogo</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Agregados recientemente</h2>
+        <div class="media-grid">
+            <div class="media-card" tabindex="0">
+                <div class="media-cover-wrap">
+                    <img src="../assets/Imagenes/dune.jpg" alt="Dune" class="media-img">
+                    <div class="media-extra" aria-hidden="true">
+                    <p class="media-type">Película</p>
+                    <p class="media-year">2021</p>
+                    <p class="media-director">Director: Denis Villeneuve</p>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">8.5</span>
+                    </div>
+                </div>
+            </div>
+                <div class="media-info">
+                    <h3>Dune</h3>
+                </div>
+        </div>
+        
+        
+            <a href="media-detail.html" class="media-card-link">
+                <div class="media-card" tabindex="0">
+                    <img src="../assets/Imagenes/red-dead_redemption-2.jpg" alt="Red Dead Redemption 2" class="media-img">
+                    <div class="media-info">
+                        <h3>Red Dead Redemption 2</h3>
+                        <p class="media-type">Videojuego</p>
+                        <p class="media-year">2018</p>
+                        <p class="media-publisher">Rockstar</p>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="score">9.0</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Mejor calificados</h2>
+        <div class="media-grid">
+            <div class="media-card" tabindex="0">
+            <img src="../assets/Imagenes/dune.jpg" alt="Dune" class="media-img">
+                <div class="media-info">
+                    <h3>Dune</h3>
+                    <p class="media-type">Película</p>
+                    <p class="media-year">2021</p>
+                    <p class="media-director">Denis Villeneuve</p>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">8.5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <p>© 2024 MyMediaVault. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

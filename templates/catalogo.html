@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="filters">
+    <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+    <button class="filter-btn" type="button" data-filter="libro">Libros</button>
+    <button class="filter-btn" type="button" data-filter="pelicula">Películas</button>
+    <button class="filter-btn" type="button" data-filter="videojuego">Videojuegos</button>
+</div>
+
+<section class="section">
+    <div class="media-grid">              
+        {% for item in media %}           
+        <a href="{{ url_for('media_detail', media_id=item.id) }}" class="media-card-link" data-type="{{ item.type }}">
+            <div class="media-card" tabindex="0">
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" class="media-img">
+                <div class="media-info">
+                    <h3>{{ item.title }}</h3>
+                    <p class="media-type">{{ item.type }}</p>
+                    <p class="media-year">{{ item.year }}</p>
+                    <p class="media-publisher">{{ item.creator }}</p>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">{{ item.score }}</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}                      
+    </div>
+</section>
+{% endblock %}

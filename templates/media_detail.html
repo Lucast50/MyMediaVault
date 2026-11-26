@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{# Estrellas de la obra: score 1-10 → 0-5 estrellas, igual que starsFromScore del main.js #}
+{% set estrellas_obra = ((obra.score | float) / 2) | round | int %}
+
+<main class="game-body-content">
+
+    <!-- ===== Columna izquierda: portada + sinopsis ===== -->
+    <section class="left-column">
+        <div class="media-preview">
+            <!-- obra.image guarda la ruta dentro de static/, ej: assets/Imagenes/Rocky_IV.jpg -->
+            <img src="{{ url_for('static', filename=obra.image) }}" alt="{{ obra.title }}">
+        </div>
+
+        <article class="game-summary">
+            <h2>Sinopsis</h2>
+            {% if obra.synopsis %}
+                <p>{{ obra.synopsis }}</p>
+            {% else %}
+                <p>Sin sinopsis cargada todavía.</p>
+            {% endif %}
+            <p><strong>Creador: </strong>{{ obra.creator }}</p>
+        </article>
+    </section>
+
+    <!-- ===== Columna derecha: ficha + botón de reseña ===== -->
+    <aside class="right-column">
+        <p class="publisher">{{ obra.creator }}</p>
+        <h1 class="game-title">{{ obra.title }}</h1>
+        <div class="platform-info">{{ obra.type | capitalize }}</div>
+        <p class="release-date"><strong>Lanzado en: </strong>{{ obra.year }}</p>
+
+        <div class="score-block">
+            <div class="score-text">
+                <h3>Puntuacion de la comunidad</h3>
+            </div>
+            <div class="score-badge">{{ '★' * estrellas_obra }}{{ '☆' * (5 - estrellas_obra) }} {{ obra.score }}</div>
+        </div>
+
+        <div class="user-action">
+            <button id="btn-write-review" class="btn-review" type="button">Escribir Reseña</button>
+        </div>
+    </aside>
+</main>
+
+<!-- ===== Reseñas reales: el  for  vive acá ===== -->
+<section class="reviews-section">
+    <!-- Contador inicial sin JS: Jinja cuenta la lista -->
+    <h2 id="reviews-title">Reseñas ({{ reviews | length }})</h2>
+
+    <div id="reviews-list">
+        {% for r in reviews %}
+        {% set estrellas = ((r.score | float) / 2) | round | int %}
+        <article class="review-card">
+            <div class="review-header">
+                <h3 class="review-user">{{ r.author }}</h3>
+                <div class="review-rating">
+                    <span class="stars">{{ '★' * estrellas }}{{ '☆' * (5 - estrellas) }}</span>
+                    <span class="score">{{ r.score }}</span>
+                </div>
+            </div>
+            <p class="review-text">{{ r.body }}</p>
+            <p class="review-recommend {{ 'is-yes' if r.recommends else 'is-no' }}">
+                {%- if r.recommends %} Recomendado{% else %} No Recomendado{% endif %}
+            </p>
+        </article>
+        {% else %}
+        <!-- for-else: solo se pinta si la lista llegó vacía -->
+        <p class="review-text">Todavía no hay reseñas para esta obra. ¡Escribí la primera!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== Modal de reseña: migra TAL CUAL del frontend viejo =====
+     Mismos id sí o sí (#review-dialog, #review-form, #btn-write-review,
+     #btn-cancel-review, #review-user, #review-score, #review-text,
+     #review-recommend): el main.js los busca por nombre.
+     Por ahora sigue siendo DOM-only; en el Paso 5 este form hará POST. -->
+<dialog id="review-dialog" class="review-dialog">
+    <div class="review-dialog-body">
+        <h2 class="review-dialog-title">Escribe tu reseña</h2>
+
+        <form id="review-form" method="post" action="{{ url_for('add_review', media_id=obra.id) }}">
+            <!-- Fase 3 (login): este campo se elimina; el nombre vendrá de la sesión -->
+            <div class="form-group">
+                <label for="review-user">Nombre</label>
+                <input id="review-user" name="user" type="text" required maxlength="40" placeholder="Tu nombre">
+            </div>
+
+            <div class="user-action">
+                {% if session.get('user_id') %}
+                    <button id="btn-write-review" class="btn-review" type="button">Escribir Reseña</button>
+                {% else %}
+                    <a class="btn-review" href="{{ url_for('login') }}">Iniciá sesión para reseñar</a>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="review-text">Reseña</label>
+                <textarea id="review-text" name="text" required rows="4" maxlength="500" placeholder="¿Qué te pareció?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input id="review-recommend" name="recommend" type="checkbox" checked>
+                    Lo recomiendo
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Publicar</button>
+                <button type="button" id="btn-cancel-review" class="btn-cancel">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<!-- Nota: nada de <script src=...> acá. El main.js ya lo carga base.html. -->
+{% endblock %}

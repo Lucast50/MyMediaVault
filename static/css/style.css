@@ -1,0 +1,524 @@
+:root {
+  /* Colores base */
+  --bg-primary: #0f1021;       /* Fondo principal */
+  --bg-secondary: #1a1b2e;     /* Fondo de tarjetas/secciones */
+  --text-primary: #e0e0e0;     /* Texto principal */
+  --text-secondary: #a0a0a0;   /* Texto secundario (fechas, autores) */
+  --accent: #6c5ce7;           /* Color principal (ratings, botones) */
+  --accent-hover: #5649c0;     /* Color al hacer hover */
+  --border: #2d3441;          /* Bordes de tarjetas/secciones */
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+
+.navbar {
+  background-color: var(--bg-secondary);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px 0 0 4px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.search-bar button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.nav-links a {
+  margin-left: 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(15, 16, 33, 0.8), rgba(15, 16, 33, 0.8)),
+              url('assets/images/hero-bg.jpg') no-repeat center center/cover;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Secciones */
+.section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+.section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+/* Media Grid (Tarjetas) */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.media-card {
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  cursor: pointer;
+}
+
+.media-card:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.media-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.media-info {
+  padding: 1rem;
+}
+
+.media-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.media-type {
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.media-year {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+}
+
+.stars {
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+
+.score {
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background-color: var(--bg-secondary);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+.media-cover-wrap{
+  position: relative;
+  overflow: hidden;
+}
+
+.media-extra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.6rem 0.75rem;
+  background: linear-gradient(to top, rgba(15,16,33,0.95) 60%, rgba(15,16,33,0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  font-size: 0.9rem;
+}
+
+.media-card:hover .media-extra,
+.media-card:focus-within .media-extra {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.media-card:hover,
+.media-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.filter-container{
+  display: flex;
+  justify-content: flex-start;
+}
+
+.filter-container button{
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--bg-primary);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.filter-container button:hover{
+  color: #6c5ce7;
+
+}
+
+header{
+  display: flex;
+  
+}
+
+header img{
+  display: block;
+  height: 500px;
+  object-fit: contain;
+  
+}
+
+.info-detail{
+  margin-left: auto;
+}
+
+.game-body-content {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr; /* La columna izquierda es más ancha */
+  gap: 30px;                       /* Espacio de separación entre columnas */
+  max-width: 1200px;               /* Ancho máximo de la sección */
+  margin: 0 auto;                  /* Centra todo en la pantalla */
+  padding: 20px;
+}
+
+/* Columna Izquierda (Imagen y Resumen) */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.media-preview img {
+  width: 100%;                     /* Hace que la imagen o video sea responsivo */
+  height: auto;
+  display: block;
+}
+
+/* Columna Derecha (Títulos, Puntuaciones) */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;                       /* Separa verticalmente los bloques de puntaje */
+}
+
+/* Bloques de puntuación internos (Fila con texto a la izquierda y número a la derecha) */
+.score-block {
+  display: flex;
+  justify-content: space-between;  /* Empuja el texto a la izquierda y el número a la derecha */
+  align-items: center;
+  border-bottom: 1px solid var(--border);;   /* Línea divisoria gris inferior */
+  padding-bottom: 15px;
+}
+
+.right-column button{
+  font-size: 1.5rem;
+  border: none;
+  background-color:  var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.right-column button:hover{
+  color: var(--accent-hover);
+  cursor: pointer;
+}
+
+.game-header-banner span{
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  
+  max-width: 1300px;
+}
+
+
+.game-summary h2{
+  font-size: 2.5rem;
+}
+
+.game-summary p{
+  font-size: 1.5rem;
+}
+
+.reviews-section {
+  max-width: 1200px;
+  margin: 2rem auto 3rem;
+  padding: 0 20px;
+}
+
+.reviews-section h2 {
+  margin-bottom: 1rem;
+}
+
+.review-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.review-user {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.review-text {
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+}
+
+.review-recommend {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+}
+
+.media-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.is-hidden { display: none !important; }
+
+/* ===== Modal de reseña (<dialog>) ===== */
+.review-dialog {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0;                        /* el padding vive en el body interno */
+  margin: auto;                      /* REQUERIDO: el reset `* { margin: 0 }`
+                                        anula el centrado nativo del <dialog> */
+  width: min(520px, 92vw);           /* nunca más ancho que la pantalla */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.review-dialog::backdrop {
+  background: rgba(15, 16, 33, 0.7); /* --bg-primary con alpha */
+  backdrop-filter: blur(3px);
+}
+
+.review-dialog-body {
+  padding: 1.5rem 2rem;
+}
+
+.review-dialog-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent);  /* barra violeta del título */
+}
+
+.review-dialog .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.review-dialog label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.review-dialog input[type="text"],
+.review-dialog input[type="number"],
+.review-dialog textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.review-dialog textarea {
+  resize: vertical;
+}
+
+.review-dialog input[type="checkbox"] {
+  accent-color: var(--accent);   /* checkbox violeta, no gris default */
+  width: 1rem;
+  height: 1rem;
+}
+
+.review-dialog input:focus,
+.review-dialog textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.review-dialog .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn-cancel {
+  padding: 0.8rem 1.5rem;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.btn-cancel:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.filters { display: flex; gap: .5rem; max-width: 1200px; margin: 1.5rem auto; padding: 0 2rem; }
+.filter-btn { padding: .5rem 1rem; border: 1px solid var(--border); border-radius: 999px;
+              background: var(--bg-secondary); color: var(--text-primary);
+              cursor: pointer; font-weight: 600; }
+.filter-btn:hover { color: var(--accent); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== Auth (register / login): la misma tarjeta para las dos páginas ===== */
+.auth-wrap { display: flex; justify-content: center; padding: 4rem 1rem; }
+
+.auth-card {
+  width: 100%; max-width: 420px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.auth-title    { color: var(--accent); margin-bottom: 0.25rem; }
+.auth-subtitle { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+.auth-error {
+  background-color: rgba(255, 90, 90, 0.12);
+  border: 1px solid #ff5a5a;
+  color: #ff8080;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.auth-card .form-group { margin-bottom: 1rem; }
+.auth-card label { display: block; margin-bottom: 0.35rem; color: var(--text-secondary); font-size: 0.9rem; }
+.auth-card input {
+  width: 100%; padding: 0.6rem 0.75rem;
+  border-radius: 8px; border: 1px solid var(--border);
+  background-color: var(--bg-primary); color: var(--text-primary);
+}
+.auth-card input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+.auth-alt { margin-top: 1.25rem; color: var(--text-secondary); text-align: center; }
+.auth-alt a { color: var(--accent); }

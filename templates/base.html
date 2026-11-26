@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MyMediaVault</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    </head>
+    <body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">MyMediaVault</a>
+            <div class="search-bar">
+                <form class="search-bar" id="search-form" action="{{ url_for('search') }}" method="get">
+                    <input
+                        id="search-input"
+                        type="search"
+                        name="q"
+                        placeholder="Buscar Libros, Películas y Videojuegos"
+                        autocomplete="off"
+                    >
+                    <button type="submit">Buscar</button>
+                </form>
+            <div class="nav-links">
+                {% if session.get('username') %}
+                    <span class="nav-user">Hola, {{ session['username'] }}</span>
+                    <a href="{{ url_for('logout') }}">Salir</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+    <footer>
+        <p>© 2024 MyMediaVault. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

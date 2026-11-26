@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <h1>Resultados para «{{ q }}»: {{ results|length }}</h1>
+
+    <div class="filters">
+        <a class="filter-btn" href="{{ url_for('search', q=q) }}">Todos</a>
+        <a class="filter-btn" href="{{ url_for('search', q=q, type='libro') }}">Libros</a>
+        <a class="filter-btn" href="{{ url_for('search', q=q, type='pelicula') }}">Películas</a>
+        <a class="filter-btn" href="{{ url_for('search', q=q, type='videojuego') }}">Videojuegos</a>
+    </div>
+
+    <div class="media-grid">
+        {% for item in results %}
+        <a href="{{ url_for('media_detail', media_id=item.id) }}" class="media-card-link" data-type="{{ item.type }}">
+            <div class="media-card" tabindex="0">
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" class="media-img">
+                <div class="media-info">
+                    <h3>{{ item.title }}</h3>
+                    <p class="media-type">{{ item.type }}</p>
+                    <p class="media-year">{{ item.year }}</p>
+                    <p class="media-publisher">{{ item.creator }}</p>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">{{ item.score }}</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% else %}
+        <p class="review-text">No hay resultados para «{{ q }}». Probá con otro título.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
