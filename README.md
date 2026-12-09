@@ -1,76 +1,51 @@
-# MyMediaVault 📚
+# Cambio: verificación de correo para reseñas
 
-Sistema web dinámico de catálogo de **libros, películas y videojuegos** con reseñas de
-usuarios, autenticación y búsqueda avanzada. Proyecto final del Diplomado de
-Programación Full Stack con Inteligencia Artificial — **UNEWEB, Instituto de
-Comunicación Web**.
+Este paquete es un **parche para integrar** en la copia local de clase de MyMediaVault. No incluye CSS ni cambia el estilo visual.
 
-## Qué hace
+## Archivos incluidos
 
-- Catálogo de obras servido desde PostgreSQL, con filtros por tipo y orden alfabético.
-- Ficha de detalle por obra con reseñas de la comunidad y contador SQL.
-- Publicación de reseñas autenticadas (INSERT parametrizado + patrón Post/Redirect/Get).
-- Registro e inicio de sesión con contraseñas hasheadas y sesión firmada por cookie.
-- Búsqueda insensible a mayúsculas (`ILIKE`) con filtro opcional por tipo.
+- `app.py`: registro con correo, enlaces firmados de 24 horas, reenvío con espera de 60 segundos, edición de correo para cuentas antiguas y bloqueo de reseñas sin correo verificado.
+- `templates/base.html`, `register.html`, `login.html`, `media_detail.html`: vistas actualizadas.
+- `templates/account_email.html`: formulario nuevo para que una cuenta existente añada/cambie su correo.
+- `migracion-003-verificacion-correo.sql`: migración aditiva; no borra usuarios ni reseñas.
 
-## Stack
+## Orden seguro de aplicación
 
-| Capa | Tecnología |
-|---|---|
-| Frontend | HTML5, CSS3 y JavaScript vanilla (sin frameworks) |
-| Backend | Python 3 + Flask |
-| Base de datos | PostgreSQL 18 (driver psycopg 3) |
-| Seguridad | werkzeug.security (hash scrypt/pbkdf2), sesiones firmadas |
+1. Haz una copia local de `app.py` y de las plantillas actuales.
+2. En pgAdmin confirma que Query Tool está conectado a la **base local de clase**, puerto 5432, con `SELECT current_database();`. No uses Neon ni Render para este paso.
+3. Ejecuta `migracion-003-verificacion-correo.sql` **una sola vez** en esa base. La migración usa `IF NOT EXISTS`, conserva las cuentas existentes con `email = NULL` y deja `email_verified = FALSE`.
+4. Sustituye los archivos correspondientes y copia el nuevo `templates/account_email.html` a la carpeta `templates` del proyecto.
+5. Reinicia Flask y prueba. Si sale un error, detente y conserva la copia; no ejecutes `schema.sql`, seeds ni migraciones antiguas.
 
-## Cómo correrlo en tu máquina
+## Prueba local sin proveedor de correo
 
-Requisitos: Python 3, PostgreSQL y Git.
+En Git Bash, desde la carpeta del proyecto:
 
 ```bash
-# 1. Entorno virtual y dependencias
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install flask "psycopg[binary]"
-
-# 2. Base de datos (con psql en el PATH)
-createdb -U postgres mediavault
-psql -U postgres -d mediavault -f schema.sql
-psql -U postgres -d mediavault -f seed.sql
-psql -U postgres -d mediavault -f migracion-001-users.sql
-
-# 3. Secreto de base de datos por variable de entorno
-set "MV_DB_PASSWORD=tu_clave_de_postgres"
-
-# 4. Servidor
-python app.py
-# → http://127.0.0.1:5000
+FLASK_DEBUG=1 MV_EMAIL_DEV_MODE=1 python app.py
 ```
 
-> ⚠️ Por seguridad, la contraseña de PostgreSQL **no vive en el código**: se lee de la
-> variable de entorno `MV_DB_PASSWORD`.
+Este modo **no envía un correo real**: imprime el enlace temporal en la terminal de Flask. Registra una cuenta, abre ese enlace en el navegador y comprueba que después se habilita la reseña. No compartas capturas de la terminal si muestran el enlace/token.
 
-## Estructura
+## Envío real con Brevo
 
-```
-MediaVault-backend/
-├── app.py                  # rutas Flask (catálogo, detalle, reseñas, search, auth)
-├── schema.sql              # tablas media, reviews, users
-├── seed.sql                # 9 obras y 18 reseñas de prueba
-├── migracion-001-users.sql # tabla users sobre base viva
-├── templates/              # base, catalogo, media_detail, search_results, register, login
-├── static/                 # css, js y portadas
-└── docs/                   # bitácora UNEWEB y documentación del proyecto
-```
+El código usa SMTP y no guarda credenciales en el repositorio. Para envío real hay que configurar en el entorno local (y más adelante, por separado, en Render) estas variables:
 
-## Estado del proyecto
+- `MV_SMTP_HOST` — normalmente `smtp-relay.brevo.com`
+- `MV_SMTP_PORT` — `587`
+- `MV_SMTP_USERNAME` — usuario SMTP de Brevo
+- `MV_SMTP_PASSWORD` — clave SMTP de Brevo
+- `MV_MAIL_FROM` — remitente autorizado en Brevo
+- `MV_SECRET_KEY` — clave estable para firmar sesiones y enlaces
+- `MV_PUBLIC_BASE_URL` — opcional en local; para despliegue será la URL pública de la aplicación
 
-- ✅ Fase 1: frontend estático y modal de reseñas.
-- ✅ Fase 2: lectura y escritura contra PostgreSQL, búsqueda real.
-- ✅ Fase 3 (parcial): registro, login y sesión.
-- 🔄 En curso: reseñas firmadas con `user_id` (migración 002).
-- 📋 Backlog: email verificado, auto-login, mensajes flash, CRUD completo de reseñas.
+No escribas esos valores en `app.py`, SQL, capturas ni commits. `MV_EMAIL_DEV_MODE` debe estar desactivado para enviar correo real.
 
-## Autor
+## Comportamiento esperado
 
-Lucas Turbay — Proyecto tutoriado por el Prof. Omar (etapa inicial) y el Prof. Arístides
-(actual), UNEWEB. Defensa del proyecto final: febrero de 2027.
+- Las cuentas nuevas se crean con `email_verified = FALSE`; se envía un enlace y pueden iniciar sesión/navegar, pero no publicar reseñas hasta verificarlo.
+- Los usuarios antiguos se conservan. Pueden iniciar sesión y añadir correo desde `/account/email`; se pide su contraseña actual para confirmar ese cambio.
+- El servidor comprueba `email_verified` directamente en PostgreSQL al recibir el POST de reseña; ocultar el formulario no es la única protección.
+- Si el correo SMTP no está configurado, la cuenta queda pendiente, no se marca verificada. En modo local de prueba el enlace sale por la terminal.
+
+`itsdangerous` viene con Flask; no hace falta instalar una biblioteca nueva para firmar los enlaces.

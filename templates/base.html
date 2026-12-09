@@ -36,6 +36,30 @@
     </nav>
 
     <div class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-messages" aria-live="polite">
+                    {% for category, message in messages %}
+                        <p class="flash flash-{{ category }}" role="status">{{ message }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        {% if session.get('user_id') and not session.get('email_verified') %}
+            <aside class="email-verification-notice" role="status">
+                {% if session.get('has_email') %}
+                    <p>Tu correo todavía no está verificado. Puedes navegar, pero no publicar reseñas hasta confirmarlo.</p>
+                    <form method="post" action="{{ url_for('resend_verification') }}">
+                        <button type="submit">Reenviar enlace de verificación</button>
+                    </form>
+                {% else %}
+                    <p>Añade un correo y verifícalo para poder publicar reseñas.</p>
+                    <a href="{{ url_for('account_email') }}">Añadir correo</a>
+                {% endif %}
+            </aside>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </div>
 

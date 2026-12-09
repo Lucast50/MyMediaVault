@@ -38,18 +38,26 @@
         </div>
 
         <div class="user-action">
-            {% if session.get('user_id') %}
+            {% if session.get('user_id') and session.get('email_verified') %}
                 <button id="btn-write-review" class="btn-review" type="button">
                     Escribir reseña
                 </button>
                 <p>Tu reseña se publicará como
                     <strong>{{ session.get('username') }}</strong>.
                 </p>
+            {% elif session.get('user_id') and session.get('has_email') %}
+                <p>Verifica tu correo antes de publicar una reseña.</p>
+                <form method="post" action="{{ url_for('resend_verification') }}">
+                    <button class="btn-review" type="submit">Reenviar enlace de verificación</button>
+                </form>
+            {% elif session.get('user_id') %}
+                <p>Añade y verifica un correo antes de publicar una reseña.</p>
+                <a class="btn-review" href="{{ url_for('account_email') }}">Añadir correo</a>
             {% else %}
                 <p>
                     Para publicar una reseña,
                     <a href="{{ url_for('login') }}">inicia sesión</a>
-                    o <a href="{{ url_for('register') }}">crea una cuenta</a>.
+                    o <a href="{{ url_for('register') }}">crea una cuenta</a> y verifica tu correo.
                 </p>
             {% endif %}
         </div>
@@ -88,7 +96,7 @@
     </div>
 </section>
 
-{% if session.get('user_id') %}
+{% if session.get('user_id') and session.get('email_verified') %}
     <dialog id="review-dialog" class="review-dialog">
         <div class="review-dialog-body">
             <h2 class="review-dialog-title">Escribe tu reseña</h2>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="auth-wrap">
+    <section class="auth-card">
+        <h1 class="auth-title">Añadir o cambiar correo</h1>
+        <p class="auth-subtitle">Verifica este correo para poder publicar reseñas. Tu cuenta y tus reseñas se conservarán.</p>
+
+        {% if error %}
+            <p class="auth-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('account_email') }}">
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" required maxlength="254"
+                       autocomplete="email" value="{{ email or '' }}" placeholder="tu@correo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña actual</label>
+                <input id="password" name="password" type="password" required
+                       autocomplete="current-password" placeholder="Confirma tu contraseña">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Guardar y enviar verificación</button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}
