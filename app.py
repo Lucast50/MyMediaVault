@@ -88,22 +88,37 @@ def media_detail(media_id):
 
 @app.route('/media/<int:media_id>/reviews', methods=['POST'])
 def add_review(media_id):
-    author = request.form.get('user', '').strip()
-    score  = request.form.get('score', type=float)   # convierte; None si no es número
-    body   = request.form.get('text', '').strip()
-    recommends = 'recommend' in request.form          # checkbox apagado = no viaja
+    user_id = session.get('user_id')
+    if user_id is None:
+        return redirect(url_for('login'))
 
-    # Validación del servidor: el HTML solo frena a usuarios honestos
-    if not author or not body or score is None or not (1 <= score <= 10):
+    score = request.form.get('score', type=float)
+    body = request.form.get('text', '').strip()
+    recommends = 'recommend' in request.form
+
+    if not body or len(body) > 500 or score is None or not (1 <= score <= 10):
         return redirect(url_for('media_detail', media_id=media_id))
 
     with get_db() as conn, conn.cursor() as cur:
         cur.execute(
-            "INSERT INTO reviews (media_id, author, score, body, recommends) "
-            "VALUES (%s, %s, %s, %s, %s)",
-            (media_id, author, score, body, recommends),
+            "SELECT username FROM users WHERE id = %s",
+            (user_id,),
         )
-    # Post/Redirect/Get: el F5 después de publicar no duplica la reseña
+        user = cur.fetchone()
+
+        if user is None:
+            session.clear()
+            return redirect(url_for('login'))
+
+        cur.execute(
+            """
+            INSERT INTO reviews
+                (media_id, user_id, author, score, body, recommends)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            """,
+            (media_id, user_id, user['username'], score, body, recommends),
+        )
+
     return redirect(url_for('media_detail', media_id=media_id))
 
 
@@ -158,9 +173,9 @@ def logout():
     return redirect(url_for('catalogo'))
 
 
-@app.route('/')                                # URL raíz → esta función
+@app.route('/')
 def inicio():
-    return redirect(url_for('catalogo'))       # "/" te manda a /catalogo
+    return render_template('index.html')     # "/" te manda a /catalogo
 
 
 if __name__ == '__main__':   # ← la puerta: UNA sola vez, SIEMPRE última
